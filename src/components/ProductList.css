@@ -1,0 +1,255 @@
+.product-list {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e8 50%, #f1f8e9 100%);
+  min-height: calc(100vh - 80px);
+}
+
+.product-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(46, 125, 50, 0.1);
+  border: 2px solid #e8f5e9;
+}
+
+.product-header h1 {
+  color: #1b5e20;
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.product-header p {
+  color: #388e3c;
+  font-size: 1.2rem;
+  margin: 0;
+  font-style: italic;
+}
+
+.category-section {
+  margin-bottom: 4rem;
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #c8e6c9;
+}
+
+.category-title {
+  color: #1b5e20;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #4caf50;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.plants-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.plant-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  border: 2px solid #e8f5e9;
+  position: relative;
+}
+
+.plant-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(46, 125, 50, 0.2);
+  border-color: #4caf50;
+}
+
+.plant-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.plant-card:hover .plant-image img {
+  transform: scale(1.1);
+}
+
+.image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+  color: #2e7d32;
+}
+
+.plant-emoji {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.plant-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #1b5e20;
+  text-align: center;
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.sale-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #ff5722 0%, #d84315 100%);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 8px rgba(255, 87, 34, 0.3);
+  animation: pulse 2s infinite;
+  z-index: 2;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.plant-info {
+  padding: 1.8rem;
+  text-align: center;
+}
+
+.plant-info h3 {
+  color: #1b5e20;
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+  font-weight: bold;
+}
+
+.plant-cost {
+  color: #e65100;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  display: inline-block;
+  border: 2px solid #ffb74d;
+}
+
+.plant-description {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  font-size: 1rem;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.add-to-cart-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.add-to-cart-btn:disabled {
+  background: #78909c;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.add-to-cart-btn.added {
+  background: #78909c;
+  background: linear-gradient(135deg, #78909c 0%, #546e7a 100%);
+}
+
+@media (max-width: 768px) {
+  .product-list {
+    padding: 1rem;
+  }
+
+  .product-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .product-header p {
+    font-size: 1.1rem;
+  }
+
+  .category-section {
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .category-title {
+    font-size: 1.8rem;
+  }
+
+  .plants-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .plant-card:hover {
+    transform: translateY(-5px) scale(1.01);
+  }
+}

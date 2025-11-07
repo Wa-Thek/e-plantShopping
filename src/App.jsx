@@ -1,49 +1,43 @@
-
-import React, { useState } from 'react';
-import ProductList from './ProductList';
-import './App.css';
-import AboutUs from './AboutUs';
+import React, { useState } from "react";
+import { useSelector } from "react-redux";
+import LandingPage from "./components/LandingPage";
+import ProductList from "./components/ProductList";
+import CartItems from "./components/CartItems";
+import Navbar from "./components/Navbar";
+import "./App.css";
 
 function App() {
-  
-  const [showProductList, setShowProductList] = useState(false);
+  const [currentPage, setCurrentPage] = useState("landing");
+  const cartItems = useSelector((state) => state.cart.items);
 
-  const handleGetStartedClick = () => {
-    setShowProductList(true);
-  };
+  const totalQuantity = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
-  const handleHomeClick = () => {
-    setShowProductList(false);
+  const renderPage = () => {
+    switch (currentPage) {
+      case "products":
+        return <ProductList />;
+      case "cart":
+        return (
+          <CartItems onContinueShopping={() => setCurrentPage("products")} />
+        );
+      default:
+        return <LandingPage onGetStarted={() => setCurrentPage("products")} />;
+    }
   };
 
   return (
-    <div className="app-container">
-      <div className={`landing-page ${showProductList ? 'fade-out' : ''}`}>
-        <div className="background-image"></div>
-        <div className="content">
-         <div className="landing_content">
-         <h1>Welcome To Paradise Nursery</h1>
-          <div className="divider"></div>
-          <p>Where Green Meets Serenity</p>
-         
-          <button className="get-started-button" onClick={handleGetStartedClick}>
-            Get Started
-          </button>
-         </div>
-          <div className="aboutus_container">
-          <AboutUs/>
-          </div>
-          </div>
-
-      </div>
-      <div className={`product-list-container ${showProductList ? 'visible' : ''}`}>
-        <ProductList onHomeClick={handleHomeClick}/>
-      </div>
+    <div className="App">
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={setCurrentPage}
+        cartItemCount={totalQuantity}
+      />
+      <main className="main-content">{renderPage()}</main>
     </div>
   );
 }
 
 export default App;
-
-
-
